@@ -141,6 +141,19 @@ public class FeedItemPermutorsTest {
     }
 
     @Test
+    public void testPermutorForRule_DOWNLOAD_DATE() {
+        List<FeedItem> itemList = getTestList();
+        itemList.get(0).getMedia().setDownloaded(true, 2000);
+        itemList.get(1).getMedia().setDownloaded(true, 1000);
+        itemList.get(2).setMedia(null);
+
+        FeedItemPermutors.getPermutor(SortOrder.DOWNLOAD_DATE_OLD_NEW).reorder(itemList);
+        assertTrue(checkIdOrder(itemList, 2, 3, 1));
+        FeedItemPermutors.getPermutor(SortOrder.DOWNLOAD_DATE_NEW_OLD).reorder(itemList);
+        assertTrue(checkIdOrder(itemList, 1, 3, 2));
+    }
+
+    @Test
     public void testPermutorForRule_DURATION_DESC_NullMedia() {
         Permutor<FeedItem> permutor = FeedItemPermutors.getPermutor(SortOrder.DURATION_LONG_SHORT);
 

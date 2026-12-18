@@ -22,6 +22,10 @@ public class FeedItemSortQuery {
                 return PodDBAdapter.TABLE_NAME_FEED_MEDIA + "." + PodDBAdapter.KEY_SIZE + " " + "ASC";
             case SIZE_LARGE_SMALL:
                 return PodDBAdapter.TABLE_NAME_FEED_MEDIA + "." + PodDBAdapter.KEY_SIZE + " " + "DESC";
+            case DOWNLOAD_DATE_OLD_NEW:
+                return PodDBAdapter.TABLE_NAME_FEED_MEDIA + "." + PodDBAdapter.KEY_DOWNLOAD_DATE + " " + "ASC";
+            case DOWNLOAD_DATE_NEW_OLD:
+                return PodDBAdapter.TABLE_NAME_FEED_MEDIA + "." + PodDBAdapter.KEY_DOWNLOAD_DATE + " " + "DESC";
             case COMPLETION_DATE_NEW_OLD:
                 return PodDBAdapter.TABLE_NAME_FEED_MEDIA + "."
                         + PodDBAdapter.KEY_LAST_PLAYED_TIME_HISTORY + " " + "DESC";

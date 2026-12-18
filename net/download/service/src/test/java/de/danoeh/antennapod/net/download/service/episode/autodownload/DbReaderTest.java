@@ -264,6 +264,30 @@ public class DbReaderTest {
             }
         }
 
+        @Test
+        public void testGetDownloadedItemsByDownloadDate() {
+            List<FeedItem> items = saveFeedlist(1, 3, true).get(0).getItems();
+            items.get(0).getMedia().setDownloaded(true, 2000);
+            items.get(1).getMedia().setDownloaded(true, 1000);
+            PodDBAdapter adapter = PodDBAdapter.getInstance();
+            adapter.open();
+            adapter.storeFeedItemlist(items);
+            adapter.close();
+
+            FeedItemFilter filter = new FeedItemFilter(FeedItemFilter.DOWNLOADED);
+            List<FeedItem> newestFirst = DBReader.getEpisodes(0, Integer.MAX_VALUE, filter,
+                    SortOrder.DOWNLOAD_DATE_NEW_OLD);
+            assertEquals(2, newestFirst.size());
+            assertEquals(items.get(0).getId(), newestFirst.get(0).getId());
+            assertEquals(items.get(1).getId(), newestFirst.get(1).getId());
+
+            List<FeedItem> oldestFirst = DBReader.getEpisodes(0, Integer.MAX_VALUE, filter,
+                    SortOrder.DOWNLOAD_DATE_OLD_NEW);
+            assertEquals(2, oldestFirst.size());
+            assertEquals(items.get(1).getId(), oldestFirst.get(0).getId());
+            assertEquals(items.get(0).getId(), oldestFirst.get(1).getId());
+        }
+
         @SuppressWarnings("SameParameterValue")
         private List<FeedItem> saveNewItems(int numItems) {
             List<Feed> feeds = saveFeedlist(numItems, numItems, true);

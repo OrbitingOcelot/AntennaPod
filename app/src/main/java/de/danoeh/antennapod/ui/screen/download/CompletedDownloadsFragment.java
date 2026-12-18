@@ -401,6 +401,13 @@ public class CompletedDownloadsFragment extends Fragment
         }
 
         @Override
+        protected void populateList() {
+            super.populateList();
+            super.onAddItem(R.string.date_downloaded, SortOrder.DOWNLOAD_DATE_OLD_NEW,
+                    SortOrder.DOWNLOAD_DATE_NEW_OLD, false);
+        }
+
+        @Override
         protected void onAddItem(int title, SortOrder ascending, SortOrder descending, boolean ascendingIsDefault) {
             if (ascending == SortOrder.DATE_OLD_NEW || ascending == SortOrder.DURATION_SHORT_LONG
                     || ascending == SortOrder.EPISODE_TITLE_A_Z || ascending == SortOrder.SIZE_SMALL_LARGE) {

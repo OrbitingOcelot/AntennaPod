@@ -83,6 +83,12 @@ public class FeedItemPermutors {
             case SIZE_LARGE_SMALL:
                 comparator = (f1, f2) -> Long.compare(size(f2), size(f1));
                 break;
+            case DOWNLOAD_DATE_OLD_NEW:
+                comparator = (f1, f2) -> Long.compare(downloadDate(f1), downloadDate(f2));
+                break;
+            case DOWNLOAD_DATE_NEW_OLD:
+                comparator = (f1, f2) -> Long.compare(downloadDate(f2), downloadDate(f1));
+                break;
             case COMPLETION_DATE_NEW_OLD:
                 comparator = (f1, f2) -> f2.getMedia().getLastPlayedTimeHistory()
                         .compareTo(f1.getMedia().getLastPlayedTimeHistory());
@@ -116,6 +122,10 @@ public class FeedItemPermutors {
 
     private static long size(@Nullable FeedItem item) {
         return (item != null && item.getMedia() != null) ? item.getMedia().getSize() : 0;
+    }
+
+    private static long downloadDate(@Nullable FeedItem item) {
+        return (item != null && item.getMedia() != null) ? item.getMedia().getDownloadDate() : 0;
     }
 
     @NonNull
